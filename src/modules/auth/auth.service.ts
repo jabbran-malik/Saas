@@ -116,13 +116,13 @@ export class AuthService {
         ]);
         return { accessToken, refreshToken };
     }
-    private setRefreshTokenCookie(response: Response, token: string): void {
-        response.cookie('refresh_token', token, {
-            httpOnly: true,
-            secure: this.configService.get('app.nodeEnv') === 'production',
-            sameSite: 'strict',
-            maxAge: 7 * 24 * 60 * 60 * 1000,
-            path: '/api/auth',
+private setRefreshTokenCookie(response: Response, token: string): void {
+  response.cookie('refresh_token', token, {
+    httpOnly: true,
+    secure: this.configService.get('app.nodeEnv') === 'production',
+    sameSite: 'strict',
+    maxAge: 7 * 24 * 60 * 60 * 1000,
+    path: '/',
         });
     }
 }

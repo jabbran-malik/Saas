@@ -21,12 +21,17 @@ async function bootstrap() {
   app.useGlobalPipes(globalValidationPipe)
   app.useGlobalInterceptors(new TransformInterceptor())
   app.useGlobalFilters(new GlobalExceptionFilter())
-  app.enableCors({
-    origin: configService.get('app.nodeEnv') === 'development'
-      ? 'http://localhost:3001'
-      : process.env.FRONTEND_URL,
-    credentials: true,
-  })
+app.enableCors({
+  origin: 'http://localhost:3001',
+  credentials: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+  allowedHeaders: [
+    'Content-Type',
+    'Authorization',
+    'x-tenant-id',
+    // ← yeh add karo — browser allow karega ab
+  ],
+})
 
   await app.listen(port)
 

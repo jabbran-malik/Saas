@@ -12,6 +12,8 @@ import { AuthModule } from '@modules/auth/auth.module';
 import { User } from '@modules/users/entities/user.entity';
 import { TenantsModule } from '@modules/tenants/tenants.module';
 import { Tenant } from '@modules/tenants/entities/tenant.entity';
+import { ProjectsModule } from '@modules/projects/projects.module'; 
+import { TasksModule } from '@modules/tasks/tasks.module';
 
 @Module({
   imports: [
@@ -24,28 +26,33 @@ import { Tenant } from '@modules/tenants/entities/tenant.entity';
       },
     }),
 
-    TypeOrmModule.forRootAsync({
-      inject: [ConfigService],
-      useFactory: (configService: ConfigService) => ({
-        type: 'postgres',
-        host: configService.get<string>('database.host'),
-        port: configService.get<number>('database.port'),
-        username: configService.get<string>('database.username'),
-        password: configService.get<string>('database.password'),
-        database: configService.get<string>('database.name'),
+TypeOrmModule.forRootAsync({
+  inject: [ConfigService],
+  useFactory: (configService: ConfigService) => ({
+    type: 'postgres',
+    host: configService.get<string>('database.host'),
+    port: configService.get<number>('database.port'),
+    username: configService.get<string>('database.username'),
+    password: configService.get<string>('database.password'),
+    database: configService.get<string>('database.name'),
 
+    entities: [
+      __dirname + '/modules/**/entities/*.entity{.ts,.js}',
+    ],
 
-        entities: [User,Tenant],
-        migrations: [__dirname + "/../src/database/migrations*{.ts,.js}"],
+    migrations: [
+      __dirname + '/database/migrations/*{.ts,.js}',
+    ],
 
-        synchronize: configService.get('app.nodeEnv') === 'development',
-        migrationsTableName: 'migrations',
-        // logging: configService.get('app.nodeEnv') === 'development',
-      }),
-    }),
+    synchronize: configService.get('app.nodeEnv') === 'development',
+    migrationsTableName: 'migrations',
+  }),
+}),
     UsersModule,
     AuthModule,
-    TenantsModule
+    TenantsModule,
+    ProjectsModule,
+    TasksModule,
   ],
   controllers: [AppController],
   providers: [AppService],
